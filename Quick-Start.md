@@ -49,6 +49,7 @@ where:
 * _{MessageLevel}_ is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are ERROR, WARNING, INFORMATION, DEBUG and VERBOSE;
 * _{Message}_ is the message text to be logged.
 
+## Logging Messages at Different Logging Levels
 Try logging an error message:
 
 ```powershell
@@ -76,3 +77,27 @@ Each log level will be written to the PowerShell console in its own color.  The 
 * INFORMATION: White
 * DEBUG: White
 * VERBOSE: White
+
+## Setting the Logging Level of a Message Programmatically
+Sometimes you may want to set the logging level of a message programmatically, depending on the outcome of some process.  In that case you can set the logging level using the `-MessageLevel` parameter.
+
+For example, copy the following code into your PowerShell console and run it:
+
+```powershell
+for($i = 1; $i -le 3; $i++)
+{
+    $messageLevel = 'INFORMATION'
+    if ($i -eq 2) { $messageLevel = 'WARNING' }
+    Write-LogMessage "This is message number $i" -MessageLevel $messageLevel
+}
+```
+
+You should see output similar to the following written to the PowerShell console:
+
+```
+2023-10-01 12:46:03.827 | [CONSOLE] | Progress | INFORMATION | This is message number 1
+2023-10-01 12:46:03.874 | [CONSOLE] | Progress | WARNING | This is message number 2
+2023-10-01 12:46:03.918 | [CONSOLE] | Progress | INFORMATION | This is message number 3
+```
+
+Message number 2, the WARNING message, should be written in yellow.
