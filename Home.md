@@ -13,4 +13,4 @@ Pslogg has features designed to help administrators determine whether every step
 While Pslogg is designed around scripts that will be run manually, it can also be used in modules or other automated scripts.  To facilitate wiring Pslogg output into monitoring tools or SIEM tools, Pslogg provides the option of routing output to PowerShell streams.
 
 # Getting Started
-See the [Quick Start] page for how to install Pslogg, and the basics of writing log messages with it.
+See the [[Quick Start]] page for how to install Pslogg, and the basics of writing log messages with it.
