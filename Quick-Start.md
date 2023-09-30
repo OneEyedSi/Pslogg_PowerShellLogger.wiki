@@ -19,7 +19,7 @@ Install Pslogg from the [PowerShell Gallery](www.powershellgallery.com/packages/
 install-module -Name Pslogg -Repository 'PSGallery'
 ```
 
-## If you're behind a proxy server:
+## If you're behind a proxy server
 ```powershell
 $proxyCredential = Get-Credential -Message 'Please enter credentials for proxy server'
 install-module -Name Pslogg -Repository 'PSGallery' `
