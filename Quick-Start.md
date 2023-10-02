@@ -14,13 +14,9 @@ install-module -Name Pslogg -Repository 'PSGallery' `
 (replace the 'http://...' with the correct URL for your proxy server)
 
 # Writing your First Log Messages
-After installing the Pslogg module on your machine, import it into your current PowerShell session:
+Assuming Pslogg has been installed via `install-module` it will be available to use in any PowerShell session.  
 
-```powershell
-import-module Pslogg
-```
-
-Once Pslogg is imported into your current session, use **_Write-LogMessage_** to write log messages.  By default _Write-LogMessage_ will write an INFORMATION message to the PowerShell host, usually the PowerShell console.
+Use **_Write-LogMessage_** to write log messages.  By default _Write-LogMessage_ will write an INFORMATION message to the PowerShell host, usually the PowerShell console.
 
 For your first log message type the following into your PowerShell console:
 
