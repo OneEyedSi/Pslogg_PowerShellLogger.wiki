@@ -2,7 +2,7 @@
 Pslogg is a PowerShell module for logging messages to the host, to PowerShell streams, or to a log file.
 
 ## Intended Use
-Pslogg is intended to be used to log messages from manually executed PowerShell scripts.  For example for logging progress, and success or failure messages, when system administrators are running scripts to make changes to a system or deploy updates.
+Pslogg is designed to log messages from manually executed PowerShell scripts.  For example for logging progress, and success or failure messages, when system administrators are running scripts to make changes to a system or deploy updates.
 
 Pslogg has features designed to help administrators determine whether every step performed by a change script was successful or not:
 
