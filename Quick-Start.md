@@ -74,6 +74,15 @@ Each log level will be written to the PowerShell console in its own color.  The 
 * DEBUG: White
 * VERBOSE: White
 
+# Detailed Help in PowerShell
+Once the Pslogg module has been imported into the local PowerShell session help is available for each of the functions exported from the module. 
+
+For example, to see help about the _Write-LogMessage_ function enter the following in the PowerShell console:
+
+```powershell
+help Write-LogMessage -full
+```
+
 # Further Information
 
 [[Displaying and Suppressing Messages using Session Logging Level|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]]
