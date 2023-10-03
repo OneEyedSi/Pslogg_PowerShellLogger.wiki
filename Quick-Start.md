@@ -98,45 +98,6 @@ You should see output similar to the following written to the PowerShell console
 
 Message number 2, the WARNING message, should be written in yellow.
 
-# Suppressing Messages using Session Logging Level
-Sometimes you may have a situation where you want to display a message under some circumstances, and hide it under different circumstances.  A typical example is adding debugging messages to your script while you develop it, to help diagnose problems.  Once the script is in use, however, you want to hide those debug messages as you're only interested in information and error messages.
+# Further Information
 
-Rather than manually removing the debug messages from the script once it reaches production you can simply configure Pslogg to not display messages of a certain logging level.  You configure this by setting the **session logging level** via _**Set-LogConfiguration**_.  _Set-LogConfiguration_ can be called once and Pslogg will remember the configuration settings for the remainder of the current PowerShell session.
-
-For example, copy the following code into your PowerShell console and run it:
-
-```powershell
-Set-LogConfiguration -LogLevel DEBUG
-Write-LogMessage 'This is a debug message' -IsDebug
-Write-LogMessage 'This is an information message' -IsInformation
-```
-You should see output similar to the following written to the PowerShell console:
-```
-2023-10-03 01:16:03.813 | [CONSOLE] | Progress | DEBUG | This is a debug message
-2023-10-03 01:16:03.874 | [CONSOLE] | Progress | INFORMATION | This is an information message
-```
-
-Now try running the following code.  The two log messages are the same, only the log level in the _Set-LogConfiguration_ statement has changed:
-
-```powershell
-Set-LogConfiguration -LogLevel INFORMATION
-Write-LogMessage 'This is a debug message' -IsDebug
-Write-LogMessage 'This is an information message' -IsInformation
-```
-You should see output similar to the following written to the PowerShell console:
-```
-2023-10-03 01:16:34.296 | [CONSOLE] | Progress | INFORMATION | This is an information message
-```
-Only the information message was written to the console, the debug message wasn't.  This is because the DEBUG level, set for the first message, is higher than the INFORMATION session logging level.
-
-Only messages at a level less than or equal to the session logging level are displayed.
-
-The possible logging levels, in order from lowest to highest, are:
-* OFF
-* ERROR
-* WARNING
-* INFORMATION
-* DEBUG
-* VERBOSE
-
-The default session logging level is INFORMATION.  That means, by default, only messages at a level of INFORMATION, WARNING or ERROR will be logged. Messages at a level of DEBUG or VERBOSE will not be logged, as these log levels are higher than INFORMATION.
+[[Displaying and Suppressing Messages using Session Logging Level|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]]
