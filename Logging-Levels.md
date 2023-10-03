@@ -30,9 +30,10 @@ For example, a message at the VERBOSE level will be written to the verbose strea
 
 3. When writing to a log file is enabled, the message level can be used to filter the log file to find certain types of messages.  By default the `{MessageLevel}` field is included in log messages by default, to support such filtering.
 
-4. The session logging level can be used to suppress or display messages of different logging levels.  See Suppressing and Displaying Messages using Session Logging Level, below.
+4. The session logging level can be used to suppress or display messages of different logging levels.  See [here](#displaying-and-suppressing-messages-using-session-logging-level), below.
 
 # Setting the Logging Level When Writing a Message
+
 Pslogg provides two mechanisms to set the logging level of a message:
 1. Logging Level Switches
 2. The `-MessageLevel` Parameter
@@ -52,7 +53,7 @@ In general, it's easier to use the switches than the `-MessageLevel` parameter t
 write-logmessage "This is an information message" -isinformation
 write-logmessage "This is an error message" -iserror
 ```
-These commands would output the following text to the host:
+produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/40d221b9-bc6a-4392-8ad3-4ef7db4e414b)
 
@@ -72,5 +73,39 @@ produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/4ceb7c7d-bc89-4a4d-8ddb-f003f8c801e3)
 
+# Displaying and Suppressing Messages using Session Logging Level
 
+Sometimes you may have a situation where you want to display a message under some circumstances, and hide it under different circumstances.  A typical example is adding debugging messages to your script while you develop it, to help diagnose problems.  Once the script is in use, however, you want to hide those debug messages as you're only interested in information and error messages.
+
+Rather than manually removing the debug messages from the script once it reaches production you can simply configure Pslogg to not display messages of a certain logging level.  You configure this by setting the **session logging level** via _**Set-LogConfiguration**_.  _Set-LogConfiguration_ can be called once and Pslogg will remember the configuration settings for the remainder of the current PowerShell session.
+
+Only messages at a level less than or equal to the session logging level are displayed.
+
+The default session logging level is INFORMATION.  That means, by default, only messages at a level of INFORMATION, WARNING or ERROR will be logged. Messages at a level of DEBUG or VERBOSE will not be logged, as these log levels are higher than INFORMATION.
+
+## Example
+```powershell
+Set-LogConfiguration -LogLevel DEBUG
+
+Write-LogMessage 'This is a debug message' -IsDebug
+Write-LogMessage 'This is an information message' -IsInformation
+```
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/10a7422e-d30c-4036-a377-f8364e01cc90)
+
+The following code is almost identical.  The only difference is that the session logging level is set to INFORMATION, not DEBUG:
+
+```powershell
+Set-LogConfiguration -LogLevel INFORMATION
+
+Write-LogMessage 'This is a debug message' -IsDebug
+Write-LogMessage 'This is an information message' -IsInformation
+```
+
+It produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/059982d7-0a89-4362-8f7f-d5361c885c0c)
+
+The debug message is suppressed because the DEBUG logging level is higher than the session logging level, which is set to INFORMATION.
 
