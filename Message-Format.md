@@ -10,7 +10,7 @@ Valid field names that may appear in a Message Format template are:
 | Field Name      | Description                                    |
 | --------------- | -----------------------------------------------|
 | `{Message}`     | The supplied text message to write to the log. |
-| `{Timestamp[:format]}`     | The date and time the log message is recorded. <p>The Timestamp field may include an optional datetime format string, following the field name and separated from it by a colon, ":". <p>Any .NET datetime format string is valid.  For example, `{Timestamp:d}` will format the timestamp using the short date pattern, which is "MM/dd/yyyy" in the US. <p>While the field names in the MessageFormat string are NOT case sensitive the the datetime format string IS case sensitive.  This is because .NET datetime format strings are case sensitive.  For example `d` is the short date pattern while `D` is the long date pattern. <p>The default datetime format string is `yyyy-MM-dd hh:mm:ss.fff`.|
+| `{Timestamp[:format]}`     | The date and time the log message is recorded. <p>The Timestamp field may include an optional datetime format string, following the field name and separated from it by a colon, ":". <p>Any .NET datetime format string is valid.  For example, `{Timestamp:d}` will format the timestamp using the short date pattern, which is `MM/dd/yyyy` in the US. <p>While the field names in the MessageFormat string are NOT case sensitive the the datetime format string IS case sensitive.  This is because .NET datetime format strings are case sensitive.  For example `d` is the short date pattern while `D` is the long date pattern. <p>The default datetime format string is `yyyy-MM-dd HH:mm:ss.fff`.|
 | `{CallerName}`  | The name of the function or script that is writing to the log. <p>If a function is writing to the log the function name will be displayed.  If the log is being written to from a script file, outside any function, the name of the script file will be displayed.  If the log is being written to manually from the Powershell console then `[CONSOLE]` will be displayed. |
 | `{Category}`    | The Category of the message.  It will always be displayed in upper case. |
 | `{MessageLevel}` | The Log Level at which the message is being recorded.  For example, the message may be an Error message or a Debug message.  The MessageLevel will always be displayed in upper case. |
@@ -18,7 +18,7 @@ Valid field names that may appear in a Message Format template are:
 # Default Message Format
 The default MessageFormat is:
 
-`{Timestamp:yyyy-MM-dd hh:mm:ss.fff} | {CallerName} | {Category} | {MessageLevel} | {Message}`
+`{Timestamp:yyyy-MM-dd HH:mm:ss.fff} | {CallerName} | {Category} | {MessageLevel} | {Message}`
 
 # Setting the Message Format for the Session
 To set the Message Format for the remainder of the current PowerShell session, use _**Set-LogConfiguration -MessageFormat**_.
@@ -27,7 +27,7 @@ To set the Message Format for the remainder of the current PowerShell session, u
 ```powershell
 Write-LogMessage 'This is a message in the original format' -IsInformation
 
-Set-LogConfiguration -MessageFormat '{Timestamp:yyyy-MM-dd hh:mm:ss},{MessageLevel},{Message}'
+Set-LogConfiguration -MessageFormat '{Timestamp:yyyy-MM-dd HH:mm:ss},{MessageLevel},{Message}'
 
 Write-LogMessage 'This is a message in the new format' -IsInformation
 Write-LogMessage 'This is a second message in the new format' -IsInformation
