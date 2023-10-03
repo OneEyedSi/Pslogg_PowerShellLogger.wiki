@@ -45,7 +45,7 @@ where:
 * _{MessageLevel}_ is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are ERROR, WARNING, INFORMATION, DEBUG and VERBOSE;
 * _{Message}_ is the message text to be logged.
 
-## Logging Messages at Different Logging Levels
+# Logging Messages at Different Logging Levels
 Try logging an error message:
 
 ```powershell
@@ -75,7 +75,7 @@ Each log level will be written to the PowerShell console in its own color.  The 
 * VERBOSE: White
 
 # Detailed Help in PowerShell
-Once the Pslogg module has been imported into the local PowerShell session help is available for each of the functions exported from the module. 
+Once the Pslogg module has been imported into the local PowerShell session, help is available for each of the functions exported from the module. 
 
 For example, to see help about the _Write-LogMessage_ function enter the following in the PowerShell console:
 
