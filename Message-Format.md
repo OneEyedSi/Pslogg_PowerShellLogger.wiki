@@ -36,3 +36,17 @@ Write-LogMessage 'This is a second message in the new format' -IsInformation
 produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/ba75f511-324d-4df4-a0de-3b23b8854357)
+
+# Setting the Message Format for a Single Message
+To set the Message Format for a single message, use _**Write-LogMessage -MessageFormat**_.
+
+## Example
+```powershell
+Write-LogMessage 'This is a message in the session format' -IsInformation
+Write-LogMessage 'This message has its own format' -MessageFormat '***** {Message} *****' -IsInformation
+Write-LogMessage 'This is another message in the session format' -IsInformation
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/b336b204-05dc-4d0f-87a4-f592fefbd25d)
