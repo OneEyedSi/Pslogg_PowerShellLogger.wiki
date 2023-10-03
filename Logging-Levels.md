@@ -9,26 +9,17 @@ Pslogg supports six logging levels.  In order from highest level to lowest they 
 * ERROR
 * OFF
 
-# Logging Level Functionality
+# Uses for Logging Levels
 
 In Pslogg logging levels support the following functionality:
 
-1. When `-WriteToHost` is set, highlighting different types of messages in different colors.  
-For example, by default, messages at the ERROR level are written to the host in red:
-
-```powershell
-write-logmessage "Everything's fine" -isinformation
-write-logmessage "Oh no, it's all gone wrong!" -iserror
-write-logmessage "Back to normal" -isinformation
-```
-produces the following output:
-
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/e9e04128-7b29-4586-88e1-c043ea636e7c)
+1. When `-WriteToHost` is set, messages with different logging levels are written in different colors.  
+For example, by default, messages at the ERROR level are written to the PowerShell console in red.  See [Default Colors for Logging Levels](#default-colors-for-logging-levels).
 
 2. When `-WriteToStreams` is set, the message level determines which PowerShell stream the message is written to.  
 For example, a message at the VERBOSE level will be written to the verbose stream, while a message at the WARNING level will be written to the warning stream.  Each log level, apart from OFF, has a corresponding PowerShell stream.
 
-3. When writing to a log file is enabled, the message level can be used to filter the log file to find certain types of messages.  By default the `{MessageLevel}` field is included in log messages by default, to support such filtering.
+3. When writing to a log file is enabled, the message level can be used as filter text to filter the log file to find certain types of messages, for example, ERROR messages.  The `{MessageLevel}` field is included in log messages by default, to support such filtering.
 
 4. The session logging level can be used to suppress or display messages of different logging levels.  See [Displaying and Suppressing Messages using Session Logging Level](#displaying-and-suppressing-messages-using-session-logging-level), below.
 
@@ -58,7 +49,7 @@ produces the following output:
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/40d221b9-bc6a-4392-8ad3-4ef7db4e414b)
 
 ## The -MessageLevel Parameter
-The `-MessageLevel` supports setting the logging level of a message programmatically.  For example, it allows your script to set the logging level of a message depending on the outcome of some process.
+The `Write-LogMessage -MessageLevel` parameter supports setting the logging level of a message programmatically.  For example, it allows your script to set the logging level of a message depending on the outcome of some process.
 
 ### Example
 ```powershell
@@ -72,6 +63,29 @@ for($i = 1; $i -le 3; $i++)
 produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/4ceb7c7d-bc89-4a4d-8ddb-f003f8c801e3)
+
+# Default Colors for Logging Levels
+When messages are written to the PowerShell console, each logging level will be written in its own color.  The default colors are:
+* VERBOSE: White
+* DEBUG: White
+* INFORMATION: White
+* WARNING: Yellow
+* ERROR: Red
+
+## Example
+```powershell
+Set-LogConfiguration -LogLevel VERBOSE
+
+Write-LogMessage 'This is a verbose message' -IsVerbose
+Write-LogMessage 'This is a debug message' -IsDebug
+Write-LogMessage 'This is an information message' -IsInformation
+Write-LogMessage 'This is a warning message' -IsWarning
+Write-LogMessage 'This is an error message' -IsError
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/72d14e64-c7de-4d89-8176-0e8347f2f1bc)
 
 # Displaying and Suppressing Messages using Session Logging Level
 
