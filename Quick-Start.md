@@ -139,6 +139,4 @@ The possible logging levels, in order from lowest to highest, are:
 * DEBUG
 * VERBOSE
 
-In the example, since DEBUG is a higher level than INFORMATION, the debug message wasn't displayed.
-
-The default session logging level is INFORMATION.  That means, by default, only messages at a level of INFORMATION, WARNING or ERROR will be logged. Messages at a level of DEBUG or VERBOSEW will not be logged, as these log levels are higher than INFORMATION.
+The default session logging level is INFORMATION.  That means, by default, only messages at a level of INFORMATION, WARNING or ERROR will be logged. Messages at a level of DEBUG or VERBOSE will not be logged, as these log levels are higher than INFORMATION.
