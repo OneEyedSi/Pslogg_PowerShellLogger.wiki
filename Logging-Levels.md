@@ -30,7 +30,7 @@ For example, a message at the VERBOSE level will be written to the verbose strea
 
 3. When writing to a log file is enabled, the message level can be used to filter the log file to find certain types of messages.  By default the `{MessageLevel}` field is included in log messages by default, to support such filtering.
 
-4. The session logging level can be used to suppress or display messages of different logging levels.  See [here](#displaying-and-suppressing-messages-using-session-logging-level), below.
+4. The session logging level can be used to suppress or display messages of different logging levels.  See [Displaying and Suppressing Messages using Session Logging Level](#displaying-and-suppressing-messages-using-session-logging-level), below.
 
 # Setting the Logging Level When Writing a Message
 
