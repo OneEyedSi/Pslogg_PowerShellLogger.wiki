@@ -101,3 +101,4 @@ Message number 2, the WARNING message, should be written in yellow.
 # Further Information
 
 [[Displaying and Suppressing Messages using Session Logging Level|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]]
+[[Setting the Message Format|Message Format]]
