@@ -46,71 +46,6 @@ Each category can have two optional properties defined:
 * `IsDefault`: Indicates which category will be used by default in a log message, if no `-Category` is specified in `Write-LogMessage`;
 * `Color`: The text color for messages of the specified category, when they are written to the PowerShell console.
 
-# Removing a Category
-Use `Set-LogConfiguration` to remove a category.  This can be done in one of two ways:
-
-1. Via parameter `-CategoryInfoKeyToRemove`
-2. By editing the configuration hashtable
-
-## Via parameter -CategoryInfoKeyToRemove
-Simply specify the name of the category to remove.
-
-### Examples
-```powershell
-$config = Get-LogConfiguration
-$config.CategoryInfo
-
-Set-LogConfiguration -CategoryInfoKeyToRemove 'PartialFailure'
-
-$config = Get-LogConfiguration
-$config.CategoryInfo
-```
-
-produces the following output:
-
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/771cdfb3-ddaf-434f-929e-6ea1f617773c)
-
-In the second listing of the `CategoryInfo` hashtable the `PartialFailure` category is gone.
-
-If you have more than one category to remove, specify them in an array.
-
-```powershell
-Reset-LogConfiguration
-$config = Get-LogConfiguration
-$config.CategoryInfo
-
-Set-LogConfiguration -CategoryInfoKeyToRemove 'Success','Failure'
-
-$config = Get-LogConfiguration
-$config.CategoryInfo
-```
-
-produces the following output:
-
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/1ac7fbc3-0235-4caa-b13d-934eecf026e5)
-
-## By Editing the Configuration Hashtable
-Use `Get-LogConfiguration` to retrieve a copy of the configuration hashtable, edit it to remove the categories you want, then use `Set-LogConfiguration` to write the update back again.
-
-Note that `Get-LogConfiguration` returns a _copy_ of the configuration hashtable, not a _reference_ to the live configuration.  Any changes you make to this hashtable won't be reflected in the configuration until you save the updated copy via `Set-LogConfiguration`.  This is done by design.  Only allowing the configuration to be updated via `Set-LogConfiguration` ensures the Pslogg internal state is updated correctly.
-
-### Example
-```powershell
-Reset-LogConfiguration
-$config = Get-LogConfiguration
-$config.CategoryInfo
-
-$config.CategoryInfo.remove('PartialFailure')
-Set-LogConfiguration -LogConfiguration $config
-
-$config = Get-LogConfiguration
-$config.CategoryInfo
-```
-
-produces the following output:
-
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/87121768-abb4-4d9a-80bd-3754b30e0739)
-
 # Adding or Updating a Category
 Use `Set-LogConfiguration` to add or update a category. This can be done in one of two ways:
 
@@ -122,13 +57,12 @@ Specify the category name and its properties as a two-element array, of the form
 
 `<category_name>, @{ <property1>=<value1>; <property2>=<value2> }`
 
-If the category name already exists the properties will be replaced.  If the category name does not exist in the configuration it will be created.
+If the category name already exists the properties will be updated.  If the category name does not exist in the configuration it will be created.
 
-Currently two properties are supported for each category:
+Only the two supported property names are allowed:
 
-* `IsDefault`: Indicates the category that will be used as the default category for messages, if no `-Category` is specified in `Write-LogMesssage`.  Only one category can have `IsDefault` set.  When you set `IsDefault` on a new or existing category, `IsDefault` will automatically be cleared from all other categories;
-
-* `Color`: The text color for messages of the specified category, if they are written to the PowerShell console. 
+* `IsDefault`: Only one category can have `IsDefault` set.  When you set `IsDefault` on a new or existing category, `IsDefault` will automatically be cleared from all other categories;
+* `Color`.
 
 To add or update multiple categories at the same time, specify the categories and their properties via a hashtable, of the form:
 ```
@@ -142,53 +76,147 @@ To add or update multiple categories at the same time, specify the categories an
 ### Examples
 ```powershell
 Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 
 Set-LogConfiguration -CategoryInfoItem FileCopy, @{ Color = 'Blue' }
 
+Write-Host 'AFTER:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 ```
 
 produces the following output:
 
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/184285f1-2108-4f96-8ef2-c3e0e8408843)
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/4f309275-f426-49da-8337-58d9a5dfccc8)
+
+In the second listing of the `CategoryInfo` hashtable there's a new category, `FileCopy`.
 
 ```powershell
 Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 
 Set-LogConfiguration -CategoryInfoItem @{ 
                                         FileCopy = @{ Color = 'Blue' } 
                                         FileAdd = @{ Color = 'Cyan' } 
 					}
 
+Write-Host 'AFTER:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 ```
 
 produces the following output:
 
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/88f0eb11-ec45-4d5a-8086-7b3e48862d66)
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/b0edfbb4-8102-4f0b-af1d-b4a85cea7ca4)
+
+In the second listing of the `CategoryInfo` hashtable there are two new categories, `FileAdd` and `FileCopy`.
 
 ## By Editing the Configuration Hashtable
 Use `Get-LogConfiguration` to retrieve a copy of the configuration hashtable, edit it to add or update the categories you want, then use `Set-LogConfiguration` to write the update back again.
 
+Note that `Get-LogConfiguration` returns a _copy_ of the configuration hashtable, not a _reference_ to the live configuration.  Any changes you make to this hashtable won't be reflected in the configuration until you save the updated copy via `Set-LogConfiguration`.  This is done by design.  Only allowing the configuration to be updated via `Set-LogConfiguration` ensures the Pslogg internal state is updated correctly.
+
 ### Example
 ```powershell
 Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 
 $config.CategoryInfo.FileCopy = @{ Color = 'Blue' } 
 Set-LogConfiguration -LogConfiguration $config
 
+Write-Host 'AFTER:' -ForegroundColor Yellow
 $config = Get-LogConfiguration
-$config.CategoryInfo
+$config.CategoryInfo | Format-Table
 ```
 
 produces the following output:
 
-![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/7c9b80b2-3367-4595-ad2b-d13091177ceb)
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/ab77e90a-0e1f-4626-af25-2ed09d1ad0da)
+
+In the second listing of the `CategoryInfo` hashtable there's a new category, `FileCopy`.
+
+# Removing a Category
+Use `Set-LogConfiguration` to remove a category.  This can be done in one of two ways:
+
+1. Via parameter `-CategoryInfoKeyToRemove`
+2. By editing the configuration hashtable
+
+## Via parameter -CategoryInfoKeyToRemove
+Simply specify the name of the category to remove.
+
+### Examples
+```powershell
+Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+
+Set-LogConfiguration -CategoryInfoKeyToRemove 'PartialFailure'
+
+Write-Host 'AFTER:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/289c36bf-e96a-41f2-b7b2-a5bcf56f6c46)
+
+In the second listing of the `CategoryInfo` hashtable the `PartialFailure` category is gone.
+
+If you have more than one category to remove, specify them in an array.
+
+```powershell
+Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+
+Set-LogConfiguration -CategoryInfoKeyToRemove 'Success','Failure'
+
+Write-Host 'AFTER:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/717c1731-9d64-49e3-b023-ded7ccbf8abd)
+
+In the second listing of the `CategoryInfo` hashtable both the `Success` and `Failure` categories are gone.
+
+## By Editing the Configuration Hashtable
+Use `Get-LogConfiguration` to retrieve a copy of the configuration hashtable, edit it to remove the categories you want, then use `Set-LogConfiguration` to write the update back again.
+
+### Example
+```powershell
+Reset-LogConfiguration
+
+Write-Host 'BEFORE:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+
+$config.CategoryInfo.remove('PartialFailure')
+Set-LogConfiguration -LogConfiguration $config
+
+Write-Host 'AFTER:' -ForegroundColor Yellow
+$config = Get-LogConfiguration
+$config.CategoryInfo | Format-Table
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/5bd56afa-3762-47c5-ac70-fa710608b432)
+
+In the second listing of the `CategoryInfo` hashtable the `PartialFailure` category is gone.
