@@ -126,7 +126,7 @@ If the category name already exists the properties will be replaced.  If the cat
 
 Currently two properties are supported for each category:
 
-* `IsDefault`: Indicates the category that will be used as the default category for messages, if no `-Category` is specified in `Write-LogMesssage`.  Only one category can have `IsDefault` set;
+* `IsDefault`: Indicates the category that will be used as the default category for messages, if no `-Category` is specified in `Write-LogMesssage`.  Only one category can have `IsDefault` set.  When you set `IsDefault` on a new or existing category, `IsDefault` will automatically be cleared from all other categories;
 
 * `Color`: The text color for messages of the specified category, if they are written to the PowerShell console. 
 
