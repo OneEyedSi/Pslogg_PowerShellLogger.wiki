@@ -70,7 +70,7 @@ produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/771cdfb3-ddaf-434f-929e-6ea1f617773c)
 
-In the second listing of the `CategoryInfo` hashtable the `PartialFailure` is gone.
+In the second listing of the `CategoryInfo` hashtable the `PartialFailure` category is gone.
 
 If you have more than one category to remove, specify them in an array.
 
