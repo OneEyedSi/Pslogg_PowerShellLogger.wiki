@@ -7,7 +7,7 @@ The following categories are created by default:
 
 | Category | Color for Messages |
 | -------- | ------------------ |
-| Progress | Default color      |
+| Progress | [not specified = default color]     |
 | Success  | Green              |
 | Failure  | Red                |
 | PartialFailure | Yellow       |
