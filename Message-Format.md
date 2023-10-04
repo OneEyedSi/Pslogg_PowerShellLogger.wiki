@@ -21,7 +21,7 @@ The default MessageFormat is:
 `{Timestamp:yyyy-MM-dd HH:mm:ss.fff} | {CallerName} | {Category} | {MessageLevel} | {Message}`
 
 # Setting the Message Format for the Session
-To set the Message Format for the remainder of the current PowerShell session, use _**Set-LogConfiguration -MessageFormat**_.
+To set the Message Format for the remainder of the current PowerShell session, use `Set-LogConfiguration -MessageFormat`.
 
 ## Example
 ```powershell
@@ -38,7 +38,7 @@ produces the following output:
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/ba75f511-324d-4df4-a0de-3b23b8854357)
 
 # Setting the Message Format for a Single Message
-To set the Message Format for a single message, use _**Write-LogMessage -MessageFormat**_.
+To set the Message Format for a single message, use `Write-LogMessage -MessageFormat`.
 
 ## Example
 ```powershell
