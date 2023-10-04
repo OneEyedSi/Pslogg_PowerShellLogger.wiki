@@ -16,7 +16,7 @@ install-module -Name Pslogg -Repository 'PSGallery' `
 # Writing your First Log Messages
 Assuming Pslogg has been installed via `install-module` it will be available to use in any PowerShell session.  
 
-Use **_Write-LogMessage_** to write log messages.  By default _Write-LogMessage_ will write an INFORMATION message to the PowerShell host, usually the PowerShell console.
+Use `Write-LogMessage` to write log messages.  By default `Write-LogMessage` will write an INFORMATION message to the PowerShell host, usually the PowerShell console.
 
 For your first log message type the following into your PowerShell console:
 
@@ -39,11 +39,11 @@ The default fields in the log message are:
 ```
 
 where:
-* _{Timestamp}_ is the current date and time;
-* _{CallerName}_ is the name of the calling function, or calling script if _Write-LogMessage_ is called from a script outside of a function.  In this case _Write-LogMessage_ has been called directly from the PowerShell console so the caller is `[CONSOLE]`;
-* _{Category}_ is the category the message belongs to.  By default messages belong to the "Progress" category;
-* _{MessageLevel}_ is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are ERROR, WARNING, INFORMATION, DEBUG and VERBOSE;
-* _{Message}_ is the message text to be logged.
+* `{Timestamp}` is the current date and time;
+* `{CallerName}` is the name of the calling function, or calling script if `Write-LogMessage` is called from a script outside of a function.  In this case `Write-LogMessage` has been called directly from the PowerShell console so the caller is `[CONSOLE]`;
+* `{Category}` is the category the message belongs to.  By default messages belong to the `Progress` category;
+* `{MessageLevel}` is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are ERROR, WARNING, INFORMATION, DEBUG and VERBOSE;
+* `{Message}` is the message text to be logged.
 
 # Logging Messages at Different Logging Levels
 Try logging an error message:
@@ -61,11 +61,11 @@ You should see a message similar to the following written to the PowerShell cons
 Notice that the message level is now ERROR.
 
 Pslogg provides different switches to write messages at different logging levels:
-* -IsError
-* -IsWarning
-* -IsInformation
-* -IsDebug
-* -IsVerbose
+* `-IsError`
+* `-IsWarning`
+* `-IsInformation`
+* `-IsDebug`
+* `-IsVerbose`
 
 Each log level will be written to the PowerShell console in its own color.  The default colors are:
 * ERROR: Red
@@ -81,7 +81,7 @@ Each log level will be written to the PowerShell console in its own color.  The 
 # Detailed Help in PowerShell
 Once the Pslogg module has been imported into the local PowerShell session, help is available for each of the functions exported from the module. 
 
-For example, to see help about the _Write-LogMessage_ function enter the following in the PowerShell console:
+For example, to see help about the `Write-LogMessage` function enter the following in the PowerShell console:
 
 ```powershell
 help Write-LogMessage -full
