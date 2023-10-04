@@ -91,7 +91,7 @@ produces the following output:
 
 Sometimes you may have a situation where you want to display a message under some circumstances, and hide it under different circumstances.  A typical example is adding debugging messages to your script while you develop it, to help diagnose problems.  Once the script is in use, however, you want to hide those debug messages as you're only interested in information and error messages.
 
-Rather than manually removing the debug messages from the script once it reaches production you can simply configure Pslogg to not display messages of a certain logging level.  You configure this by setting the **session logging level** via _**Set-LogConfiguration**_.  _Set-LogConfiguration_ can be called once and Pslogg will remember the configuration settings for the remainder of the current PowerShell session.
+Rather than manually removing the debug messages from the script once it reaches production you can simply configure Pslogg to not display messages of a certain logging level.  You configure this by setting the **session logging level** via `Set-LogConfiguration`.  `Set-LogConfiguration` can be called once and Pslogg will remember the configuration settings for the remainder of the current PowerShell session.
 
 Only messages at a level less than or equal to the session logging level are displayed.
 
