@@ -55,7 +55,7 @@ Use `Set-LogConfiguration` to remove a category.  This can be done in one of two
 ## Via parameter -CategoryInfoKeyToRemove
 Simply specify the name of the category to remove.
 
-### Example
+### Examples
 ```powershell
 $config = Get-LogConfiguration
 $config.CategoryInfo
@@ -110,3 +110,85 @@ $config.CategoryInfo
 produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/87121768-abb4-4d9a-80bd-3754b30e0739)
+
+# Adding or Updating a Category
+Use `Set-LogConfiguration` to add or update a category. This can be done in one of two ways:
+
+1. Via parameter `-CategoryInfoItem`
+2. By editing the configuration hashtable
+
+## Via parameter -CategoryInfoItem
+Specify the category name and its properties as a two-element array, of the form:
+
+`<category_name>, @{ <property1>=<value1>; <property2>=<value2> }`
+
+If the category name already exists the properties will be replaced.  If the category name does not exist in the configuration it will be created.
+
+Currently two properties are supported for each category:
+
+* `IsDefault`: Indicates the category that will be used as the default category for messages, if no `-Category` is specified in `Write-LogMesssage`.  Only one category can have `IsDefault` set;
+
+* `Color`: The text color for messages of the specified category, if they are written to the PowerShell console. 
+
+To add or update multiple categories at the same time, specify the categories and their properties via a hashtable, of the form:
+```
+@{
+    <category_name_1> = @{ <property1>=<value1>; <property2>=<value2> }
+    <category_name_2> = @{ <property1>=<value1>; <property2>=<value2> }
+    ... 
+}
+```
+
+### Examples
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.CategoryInfo
+
+Set-LogConfiguration -CategoryInfoItem FileCopy, @{ Color = 'Blue' }
+
+$config = Get-LogConfiguration
+$config.CategoryInfo
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/184285f1-2108-4f96-8ef2-c3e0e8408843)
+
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.CategoryInfo
+
+Set-LogConfiguration -CategoryInfoItem @{ 
+                                        FileCopy = @{ Color = 'Blue' } 
+                                        FileAdd = @{ Color = 'Cyan' } 
+					}
+
+$config = Get-LogConfiguration
+$config.CategoryInfo
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/88f0eb11-ec45-4d5a-8086-7b3e48862d66)
+
+## By Editing the Configuration Hashtable
+Use `Get-LogConfiguration` to retrieve a copy of the configuration hashtable, edit it to add or update the categories you want, then use `Set-LogConfiguration` to write the update back again.
+
+### Example
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.CategoryInfo
+
+$config.CategoryInfo.FileCopy = @{ Color = 'Blue' } 
+Set-LogConfiguration -LogConfiguration $config
+
+$config = Get-LogConfiguration
+$config.CategoryInfo
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/7c9b80b2-3367-4595-ad2b-d13091177ceb)
