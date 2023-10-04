@@ -15,7 +15,7 @@ The following categories are created by default:
 The `Progress` category is the default category.  Unless you specify another category when you write a message, the message will be logged with category `Progress`.
 
 # Specifying a Category when Writing a Log Message
-Use the `-Category` parameter when calling _Write-LogMessage_.
+Use the `-Category` parameter when calling `Write-LogMessage`.
 
 ## Example
 ```powershell
