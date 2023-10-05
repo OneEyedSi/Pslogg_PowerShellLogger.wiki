@@ -32,7 +32,7 @@ Pslogg stores its configuration settings in a hashtable, in the form:
 # Viewing the Current Configuration
 `Get-LogConfiguration` returns a _copy_ of the current configuration, not a _reference_ to it.  This is by design.  Updating the values in the hashtable returned by `Get-LogConfiguration` will have no effect on the Pslogg configuration.  The configuration can only be updated via `Set-LogConfiguration`, see below.  Doing updates this way ensures the Pslogg internal state is updated correctly.
 
-## Example
+## Examples
 ```powershell
 Reset-LogConfiguration
 Get-LogConfiguration
@@ -42,3 +42,13 @@ produces the following output:
 
 ![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/5c321115-d355-402d-891c-7357973dd1a4)
 
+To view details of a nested hashtable:
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.CategoryInfo
+```
+
+produces the following outout:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/34244ae1-a28a-4947-8072-d3e50058ac4b)
