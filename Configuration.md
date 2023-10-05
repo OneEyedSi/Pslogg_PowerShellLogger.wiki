@@ -26,7 +26,7 @@ Pslogg stores its configuration settings in a hashtable, in the form:
 | `CategoryInfo` | <p>Category definitions and properties.</p><p>See [[Categories]].</p> | hasshtable of category names and their properties |
 | `HostTextColor` | <p>The text color to display messages of each `LogLevel` in, when writing log messages to the PowerShell console.</p><p>See HostTextColor section, below.</p> | hashtable of log levels and their corresponding colors. |
 | `LogFile` | Properties of the log file that messages can optionally be written to. | hashtable |
-| `WriteToHost` | <p>When $true, log messages are written to the PowerShell host, usually the PowerShell console.</p><p>When $false, log messages are written to PowerShell streams.<p> | boolean |
+| `WriteToHost` | <p>When `$true`, log messages are written to the PowerShell host, usually the PowerShell console.</p><p>When `$false`, log messages are written to PowerShell streams.<p> | boolean, one of `$true`, `$false` |
 | `MessageFormat` | <p>A template specifying the format of the log messages that Pslogg will write.</p><p>See [[Message Format]].</p> | string |
 
 # Viewing the Current Configuration
