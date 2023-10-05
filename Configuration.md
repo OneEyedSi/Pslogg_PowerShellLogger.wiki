@@ -8,3 +8,37 @@ Pslogg exports three configuration-related functions:
 
 Pslogg is designed so you only have to set the configuration once per PowerShell session.  For the remainder of the PowerShell session Pslogg will remember the configuration you set.
 
+# Configuration Settings Format
+Pslogg stores its configuration settings in a hashtable, in the form:
+
+```powershell
+@{
+    <configuration_setting_1>=<value_1>
+    <configuration_setting_2>=<value_2>
+    ...
+}
+```
+
+# List of Configuration Settings
+| Setting Name | Description | Value |
+| ------------ | ----------- | ----- |
+| `LogLevel` | <p>Session logging level.</p><p>See [[Displaying and Suppressing Messages using Session Logging Level|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]]</p> | One of: VERBOSE, DEBUG, INFORMATION, WARNING, ERROR, OFF |
+| `CategoryInfo` | <p>Category definitions and properties.</p><p>See [[Categories]].</p> | hasshtable of category names and their properties |
+| `HostTextColor` | <p>The text color to display messages of each `LogLevel` in, when writing log messages to the PowerShell console.</p><p>See HostTextColor section, below.</p> | hashtable of log levels and their corresponding colors. |
+| `LogFile` | Properties of the log file that messages can optionally be written to. | hashtable |
+| `WriteToHost` | <p>When $true, log messages are written to the PowerShell host, usually the PowerShell console.</p><p>When $false, log messages are written to PowerShell streams.<p> | boolean |
+| `MessageFormat` | <p>A template specifying the format of the log messages that Pslogg will write.</p><p>See [[Message Format]].</p> | string |
+
+# Viewing the Current Configuration
+`Get-LogConfiguration` returns a _copy_ of the current configuration, not a _reference_ to it.  This is by design.  Updating the values in the hashtable returned by `Get-LogConfiguration` will have no effect on the Pslogg configuration.  The configuration can only be updated via `Set-LogConfiguration`, see below.  Doing updates this way ensures the Pslogg internal state is updated correctly.
+
+## Example
+```powershell
+Reset-LogConfiguration
+Get-LogConfiguration
+```
+
+produces the following output:
+
+![image](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/assets/2288373/5c321115-d355-402d-891c-7357973dd1a4)
+
