@@ -57,17 +57,6 @@ produces the following outout:
 Use `Set-LogConfiguration` to configure Pslogg. This can be done in one of two ways:
 
 1. By using different parameters to update individual configuration settings;
-2. By editing the configuration hashtable.
+2. By editing the configuration hashtable first, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`.
 
-## Using Parameters to Update Individual Settings
-| Parameter | Configuration Setting | Notes |
-| --------- | --------------------- | ----- |
-| `-LogLevel` | `LogLevel` | See [[Displaying and Suppressing Messages using Session Logging Level\|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]] |
-| `-HostTextColorConfiguration`| `HostTextColor` | <p>Takes a hashtable specifying the text color for each logging level, for log messages written to the PowerShell console.</p><p>The hashtable must have the following keys:</p><p>**Verbose**: The text color for messages of log level Verbose.  The default value is 'White'.</p><p>**Debug**: The text color for messages of log level Debug.  The default value is 'White';</p><p>**Information**: The text color for messages of log level Information.  The default value is 'White';</p><p>**Warning**: The text color for messages of log level Warning.  The default value is 'Yellow';</p><p>**Error**: The text color for messages of log level Error.  The default value is 'Red';</p><p>Possible values for text colors are: 'Black', 'DarkBlue', 'DarkGreen', 'DarkCyan', 'DarkRed', 'DarkMagenta', 'DarkYellow', 'Gray', 'DarkGray', 'Blue', 'Green', 'Cyan', 'Red', 'Magenta', 'Yellow', 'White'.</p><p>These settings only take effect when `WriteToHost` is `$true`.  When it is `$false` these settings are ignored.</p> |
-| `-VerboseTextColor` | `HostTextColor.Verbose` | <p>The text color for the VERBOSE logging level, for log messages written to the PowerShell console.</p><p>The default color is 'White'.</p><p>This setting only takes effect when `WriteToHost` is `$true`.  When it is `$false` this setting is ignored.</p> |
-| `-DebugTextColor` | `HostTextColor.Debug` | <p>The text color for the DEBUG logging level, for log messages written to the PowerShell console.</p><p>The default color is 'White'.</p><p>This setting only takes effect when `WriteToHost` is `$true`.  When it is `$false` this setting is ignored.</p> |
-| `-InformationTextColor` | `HostTextColor.Information` | <p>The text color for the INFORMATION logging level, for log messages written to the PowerShell console.</p><p>The default color is 'White'</p><p>This setting only takes effect when `WriteToHost` is `$true`.  When it is `$false` this setting is ignored.</p> |
-| `-WarningTextColor` | `HostTextColor.Warning` | <p>The text color for the WARNING logging level, for log messages written to the PowerShell console.</p><p>The default color is 'Yellow'</p><p>This setting only takes effect when `WriteToHost` is `$true`.  When it is `$false` this setting is ignored.</p> |
-| `-ErrorTextColor` | `HostTextColor.Error` | <p>The text color for the ERROR logging level, for log messages written to the PowerShell console.</p><p>The default color is 'Red'</p><p>This setting only takes effect when `WriteToHost` is `$true`.  When it is `$false` this setting is ignored.</p> |
-| `-LogFileName` | `LogFile.Name` | The path to the log file.  If LogFile.Name is `$Null`, empty or blank then messages will not be written to a log file. |
-| `-IncludeDateInFileName` | `LogFile.IncludeDateInFileName` | <p>A switch parameter that, if set, will include a date in the log file name.  The date will take the form `'_yyyyMMdd'` appended to the end of the file name.  For example, `'Results_20171129.log'`.</p><p>`-IncludeDateInFileName` and `-ExcludeDateFromFileName` cannot both be set at the same time.</p> |
+For details and examples, see [[Set-LogConfiguration]].
