@@ -3,46 +3,46 @@ Sets one or more of the log configuration settings.
 # Syntax
 ```powershell
 Set-LogConfiguration
-	-LogConfiguration <Hashtable>
-	[<CommonParameters>]
+    -LogConfiguration <Hashtable>
+    [<CommonParameters>]
 ```
 
 ```powershell
 Set-LogConfiguration
-	[-LogLevel <String>]
-	[-LogFileName <String>]
-	[-IncludeDateInFileName]
-	[-ExcludeDateFromFileName]
-	[-OverwriteLogFile]
-	[-AppendToLogFile]
-	[-WriteToHost]
-	[-WriteToStreams]
-	[-MessageFormat <String>]
-	[-CategoryInfoItem <Object>]
-	[-CategoryInfoKeyToRemove <Object>]
-	[-VerboseTextColor <String>]
-	[-DebugTextColor <String>]
-	[-InformationTextColor <String>]
-	[-WarningTextColor <String>]
-	[-ErrorTextColor <String>]
-	[<CommonParameters>]
+    [-LogLevel <String>]
+    [-LogFileName <String>]
+    [-IncludeDateInFileName]
+    [-ExcludeDateFromFileName]
+    [-OverwriteLogFile]
+    [-AppendToLogFile]
+    [-WriteToHost]
+    [-WriteToStreams]
+    [-MessageFormat <String>]
+    [-CategoryInfoItem <Object>]
+    [-CategoryInfoKeyToRemove <Object>]
+    [-VerboseTextColor <String>]
+    [-DebugTextColor <String>]
+    [-InformationTextColor <String>]
+    [-WarningTextColor <String>]
+    [-ErrorTextColor <String>]
+    [<CommonParameters>]
 ```
 
 ```powershell
 Set-LogConfiguration
-	[-LogLevel <String>]
-	[-LogFileName <String>]
-	[-IncludeDateInFileName]
-	[-ExcludeDateFromFileName]
-	[-OverwriteLogFile]
-	[-AppendToLogFile]
-	[-WriteToHost]
-	[-WriteToStreams]
-	[-MessageFormat <String>]
-	[-CategoryInfoItem <Object>]
-	[-CategoryInfoKeyToRemove <Object>]
-	[-HostTextColorConfiguration <Hashtable>]
-	[<CommonParameters>]
+    [-LogLevel <String>]
+    [-LogFileName <String>]
+    [-IncludeDateInFileName]
+    [-ExcludeDateFromFileName]
+    [-OverwriteLogFile]
+    [-AppendToLogFile]
+    [-WriteToHost]
+    [-WriteToStreams]
+    [-MessageFormat <String>]
+    [-CategoryInfoItem <Object>]
+    [-CategoryInfoKeyToRemove <Object>]
+    [-HostTextColorConfiguration <Hashtable>]
+    [<CommonParameters>]
 ```
 
 # Description
@@ -80,9 +80,9 @@ Sets one or more items in the `CategoryInfo` hashtable.
 1. A hashtable, of the form:
 ```powershell
 @{
-	<category_name_1> = @{ <property1>=<value1>; <property2>=<value2>; ...n }
-	<category_name_2> = @{ <property1>=<value1>; <property2>=<value2>; ...n }
-	... 
+    <category_name_1> = @{ <property1>=<value1>; <property2>=<value2>; ...n }
+    <category_name_2> = @{ <property1>=<value1>; <property2>=<value2>; ...n }
+    ... 
 }
 ```
 
@@ -208,10 +208,10 @@ A string that sets the format of log messages.
 
 Text enclosed in curly braces, {...}, represents the name of a field which will be included in the logged message.  The field names are not case sensitive.  
         
-Any other text, not enclosed in curly braces, will be treated as a string literal and will appear in the logged message exactly as specified.	
-		
+Any other text, not enclosed in curly braces, will be treated as a string literal and will appear in the logged message exactly as specified.    
+        
 Leading spaces in the `MessageFormat` string will be retained when the message is written to the logs to allow log messages to be indented.  Trailing spaces in the `MessageFormat` string will not be included in the logged messages.
-		
+        
 Possible field names are:
 
 `{Message}`: The supplied text message to write to the log;
@@ -230,26 +230,26 @@ Possible field names are:
 
 ```powershell
 $hostTextColor = @{
-						Error = 'DarkRed'
-						Warning = 'DarkYellow'
-						Information = 'DarkCyan'
-						Debug = 'Gray'
-						Verbose = 'White'
-					}
+                        Error = 'DarkRed'
+                        Warning = 'DarkYellow'
+                        Information = 'DarkCyan'
+                        Debug = 'Gray'
+                        Verbose = 'White'
+                    }
 
 $logConfiguration = @{   
-						LogLevel = 'DEBUG'
-						MessageFormat = '{CallerName} | {Category} | {Message}'
-						WriteToHost = $True
-						HostTextColor = $hostTextColor
-						LogFile = @{
-										Name = 'Debug.log'
-										IncludeDateInFileName = $False
-										Overwrite = $False
-									}
-						CategoryInfo = @{}
-					}
-					
+                        LogLevel = 'DEBUG'
+                        MessageFormat = '{CallerName} | {Category} | {Message}'
+                        WriteToHost = $True
+                        HostTextColor = $hostTextColor
+                        LogFile = @{
+                                        Name = 'Debug.log'
+                                        IncludeDateInFileName = $False
+                                        Overwrite = $False
+                                    }
+                        CategoryInfo = @{}
+                    }
+                    
 Set-LogConfiguration -LogConfiguration $logConfiguration
 ```
 
@@ -273,7 +273,7 @@ Set-LogConfiguration -LogFileName 'Debug.log' -ExcludeDateFromFileName -AppendTo
 
 ```powershell
 Set-LogConfiguration -LogLevel Warning `
-	-MessageFormat '{Timestamp:yyyy-MM-dd HH:mm:ss},{Category},{Message}'
+    -MessageFormat '{Timestamp:yyyy-MM-dd HH:mm:ss},{Category},{Message}'
 ```
 
 ## Example 5: Add a single CategoryInfo item using the tuple (two-element array) syntax
@@ -292,9 +292,9 @@ Set-LogConfiguration -CategoryInfoItem FileCopy, @{ IsDefault = $True }
 
 ```powershell
 Set-LogConfiguration -CategoryInfoItem @{ 
-										FileCopy = @{ Color = 'Blue' } 
-										FileAdd = @{ Color = 'Yellow' } 
-										}
+                                        FileCopy = @{ Color = 'Blue' } 
+                                        FileAdd = @{ Color = 'Yellow' } 
+                                        }
 ```
 
 If the configuration `CategoryInfo` hashtable already includes keys `FileCopy` and `FileAdd` the colors of those `CategoryInfo` items will be updated.  If the keys do not already exist they will be created.
@@ -325,13 +325,13 @@ Set-LogConfiguration -ErrorTextColor DarkRed -WarningTextColor DarkYellow
 
 ```powershell
 $hostColors = @{
-					Error = 'DarkRed'
-					Warning = 'DarkYellow'
-					Information = 'DarkCyan'
-					Debug = 'Cyan'
-					Verbose = 'Gray'
-				}
-				
+                    Error = 'DarkRed'
+                    Warning = 'DarkYellow'
+                    Information = 'DarkCyan'
+                    Debug = 'Cyan'
+                    Verbose = 'Gray'
+                }
+                
 Set-LogConfiguration -HostTextColorConfiguration $hostColors
 ```
     
