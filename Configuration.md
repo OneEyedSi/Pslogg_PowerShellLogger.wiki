@@ -59,4 +59,4 @@ Use `Set-LogConfiguration` to configure Pslogg. This can be done in one of two w
 1. By using different parameters to update individual configuration settings;
 2. By editing the configuration hashtable first, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`.
 
-For details and examples, see [[Set LogConfiguration]].
+For details and examples, see [Set-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Set‐LogConfiguration).
