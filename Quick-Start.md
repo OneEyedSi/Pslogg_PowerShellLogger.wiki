@@ -61,18 +61,18 @@ You should see a message similar to the following written to the PowerShell cons
 Notice that the message level is now ERROR.
 
 Pslogg provides different switches to write messages at different logging levels:
-* `-IsError`
-* `-IsWarning`
-* `-IsInformation`
-* `-IsDebug`
 * `-IsVerbose`
+* `-IsDebug`
+* `-IsInformation`
+* `-IsWarning`
+* `-IsError`
 
 Each log level will be written to the PowerShell console in its own color.  The default colors are:
-* ERROR: Red
-* WARNING: Yellow
-* INFORMATION: White
-* DEBUG: White
 * VERBOSE: White
+* DEBUG: White
+* INFORMATION: White
+* WARNING: Yellow
+* ERROR: Red
 
 ## Further Information
 
