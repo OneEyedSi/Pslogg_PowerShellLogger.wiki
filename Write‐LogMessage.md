@@ -89,3 +89,45 @@ If the message is written to a PowerShell stream, such as the Information stream
 
 Acceptable values are: 'Black', 'DarkBlue', 'DarkGreen', 'DarkCyan', 'DarkRed', 'DarkMagenta', 'DarkYellow', 'Gray', 'DarkGray', 'Blue', 'Green', 'Cyan', 'Red', 'Magenta', 'Yellow', 'White'.
 
+## -MessageFormat: 
+A string that sets the format of the text that will be logged.  If `-MessageFormat` is not specified explicitly when calling `Write-LogMessage` the `MessageFormat` from the logger configuration will be used.
+
+Text enclosed in curly braces, {...}, represents the name of a field which will be included in the logged text.  The field names are not case sensitive.  
+        
+Any other text, not enclosed in curly braces, will be treated as a string literal and will appear in the logged text exactly as specified.    
+        
+Leading spaces in the `MessageFormat` string will be retained when the text is written to the log to allow log messages to be indented.  Trailing spaces in the `MessageFormat` string will be removed, and will not be written to the log.
+		
+Possible field names are:
+
+`{Message}`: The supplied text message to write to the log;
+
+`{Timestamp[:format]}`: The date and time the log message is recorded.  The Timestamp field may include an optional datetime format string inside the curly braces, following the field name and separated from it by a colon, ":".  Any .NET datetime format string is valid.  For example, `{Timestamp:d}` will format the timestamp using the short date pattern, which is `MM/dd/yyyy` in the US.  While the field names in the MessageFormat string are NOT case sensitive the datetime format string IS case sensitive.  This is because .NET datetime format strings are case sensitive.  For example `d` is the short date pattern while `D` is the long date pattern.  The Timestamp field may be specified without any datetime format string.  For example, `{Timestamp}`.  In that case the default datetime format string, `yyyy-MM-dd HH:mm:ss.fff`, will be used.
+
+`{CallerName}`: The name of the function or script that is writing to the log.  When determining the caller name all functions in the Pslogg module will be ignored; the caller name will be the external function or script that calls the Pslogg module to write to the log.  If a function is writing to the log the function name will be displayed.  If the log is being written to from a script file, outside any function, the name of the script file will be displayed.  If the log is being written to manually from the PowerShell console then `[CONSOLE]` will be displayed.
+
+`{Category}`: The Category of the message.  If no Message Category is explicitly specified when calling `Write-LogMessage` the default Category from the logger configuration will be used.  The Category will always be displayed in upper case.
+
+`{MessageLevel}`: The Message Level at which the message is being recorded.  For example, the message may be an ERROR message or a DEBUG message.  The MessageLevel will always be displayed in upper case.
+			
+## -MessageLevel
+A string that specifies the Message Level of the message.  Possible values are the LogLevels:
+    VERBOSE \
+    DEBUG \
+    INFORMATION \
+    WARNING \
+    ERROR
+
+The Message Level is compared to the `LogLevel` in the logger configuration.  If the Message Level is the same as or lower than the `LogLevel` the message will be logged.  If the Message Level is higher than the `LogLevel` the message will not be logged.
+
+For example, if the `LogLevel` is INFORMATION then only messages with a Message Level of INFORMATION, WARNING or ERROR will be logged.  Messages with a Message Level of DEBUG or VERBOSE will not be logged, as those levels are higher than INFORMATION.
+
+`-MessageLevel` cannot be specified at the same time as one of the Message Level switch parameters: `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning` and `-IsError`.  Either `-MessageLevel` can be specified or one or the Message Level switches can be specified but not both.
+
+In addition to determining whether the message will be logged or not, `-MessageLevel` has the following effects:
+
+1. If the message is set to be written to a PowerShell stream it determines which stream the message will be written to: The Verbose stream, the Debug stream, the Information stream, the Warning stream or the Error stream;
+
+2. If the message is set to be written to the host and the `-HostTextColor` parameter is not specified `-MessageLevel` determines the ForegroundColor the message will be written in.  The appropriate color is read from the logger configuration `HostTextColor` hash table.  For example, if the `-MessageLevel` is ERROR the text ForegroundColor will be set to the color specified by logger configuration `HostTextColor.Error`;
+
+3. The `{MessageLevel}` placeholder in the MessageFormat string, if present, will be replaced by the `-MessageLevel` text.  For example, if `-MessageLevel` is ERROR the `{MessageLevel}` placeholder will be replaced by the text 'ERROR'.
