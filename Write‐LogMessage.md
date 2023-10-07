@@ -190,4 +190,68 @@ A switch parameter that complements `-WriteToHost`.  If set the message will be 
 
 Which PowerShell stream is written to is determined by the Message Level, which may be set via the `-MessageLevel` parameter or by one of the Message Level switch parameters: `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning` or `-IsError`.
 
-`-WriteToHost` and `-WriteToStreams` cannot both be set at the same time.
+`-WriteToHost` and `-WriteToStreams` cannot both be set at the same time.`
+
+# Examples
+
+## Example 1: Write error message to the log
+```powershell
+try
+{
+    ...
+}
+catch [System.IO.FileNotFoundException]
+{
+    Write-LogMessage -Message "Error while updating file: $_.Exception.Message" -IsError
+}
+
+## Example 2: Write debug message to the log
+```powershell
+Write-LogMessage "Updating user settings for $userName..." -IsDebug
+```
+
+The `-Message` parameter is optional.
+
+## Example 3: Write to the log, specifying the MessageLevel rather than using a Message Level switch
+```powershell
+Write-LogMessage "Updating user settings for $userName..." -MessageLevel 'DEBUG'
+```
+
+## Example 4: Write message to the log with a certain category
+```powershell
+Write-LogMessage 'File copy completed successfully.' -Category 'Success' -IsInformation
+```
+
+## Example 5: Write message to the PowerShell host in a specified color
+```powershell
+Write-LogMessage 'Updating user settings...' -WriteToHost -HostTextColor Cyan
+```
+
+The `MessageLevel` wasn't specified so it will default to INFORMATION.
+
+## Example 6: Write message to the Debug PowerShell stream, rather than to the host
+```powershell
+Write-LogMessage 'Updating user settings...' -WriteToStreams -IsDebug
+```
+
+## Example 7: Write message with a custom message format which only applies to this one message
+```powershell
+Write-LogMessage "***** Running on server: $serverName *****" -MessageFormat '{message}'
+```
+
+The message written to the log will only include the specified message text.  It will not include other fields, such as `{Timestamp}` or `{CallerName}`.
+
+# Related Links
+[[Get‐LogConfiguration]]
+
+[[Set‐LogConfiguration]]
+
+[[Reset‐LogConfiguration]]
+
+[[Categories]]
+
+[[Configuration]]
+
+[[Logging Levels]]
+
+[[Message Format]]
