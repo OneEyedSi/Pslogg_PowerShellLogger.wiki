@@ -45,6 +45,10 @@ where:
 * `{MessageLevel}` is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are VERBOSE, DEBUG, INFORMATION, WARNING and ERROR;
 * `{Message}` is the message text to be logged.
 
+## Further Information
+
+[[Setting the Message Format|Message Format]]
+
 # Logging Messages at Different Logging Levels
 Try logging an error message:
 
