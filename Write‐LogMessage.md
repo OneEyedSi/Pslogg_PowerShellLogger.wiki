@@ -92,7 +92,7 @@ Acceptable values are: 'Black', 'DarkBlue', 'DarkGreen', 'DarkCyan', 'DarkRed', 
 ## -MessageFormat: 
 A string that sets the format of the text that will be logged.  If `-MessageFormat` is not specified explicitly when calling `Write-LogMessage` the `MessageFormat` from the logger configuration will be used.
 
-Text enclosed in curly braces, {...}, represents the name of a field which will be included in the logged text.  The field names are not case sensitive.  
+Text enclosed in curly braces, `{...}`, represents the name of a field which will be included in the logged text.  The field names are not case sensitive.  
         
 Any other text, not enclosed in curly braces, will be treated as a string literal and will appear in the logged text exactly as specified.    
         
@@ -130,4 +130,40 @@ In addition to determining whether the message will be logged or not, `-MessageL
 
 2. If the message is set to be written to the host and the `-HostTextColor` parameter is not specified `-MessageLevel` determines the ForegroundColor the message will be written in.  The appropriate color is read from the logger configuration `HostTextColor` hash table.  For example, if the `-MessageLevel` is ERROR the text ForegroundColor will be set to the color specified by logger configuration `HostTextColor.Error`;
 
-3. The `{MessageLevel}` placeholder in the MessageFormat string, if present, will be replaced by the `-MessageLevel` text.  For example, if `-MessageLevel` is ERROR the `{MessageLevel}` placeholder will be replaced by the text 'ERROR'.
+3. The `{MessageLevel}` placeholder in the `MessageFormat` string, if present, will be replaced by the `-MessageLevel` text.  For example, if `-MessageLevel` is ERROR the `{MessageLevel}` placeholder will be replaced by the text `ERROR`.
+
+## -IsVerbose
+Sets the Message Level to VERBOSE.
+
+`-IsVerbose` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
+at the same time.  The Message Type switch parameters are: \
+    `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
+	
+## -IsDebug
+Sets the Message Level to DEBUG.
+
+`-IsDebug` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
+at the same time.  The Message Type switch parameters are: \
+    `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
+	
+## -IsInformation
+Sets the Message Level to INFORMATION.
+
+`-IsInformation` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
+at the same time.  The Message Type switch parameters are: \
+    `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
+
+## -IsWarning
+Sets the Message Level to WARNING.
+
+`-IsWarning` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
+at the same time.  The Message Type switch parameters are: \
+    `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
+
+## -IsError
+Sets the Message Level to ERROR.  
+
+`-IsError` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
+at the same time.  The Message Type switch parameters are: \
+    `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
+
