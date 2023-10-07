@@ -135,36 +135,31 @@ In addition to determining whether the message will be logged or not, `-MessageL
 ## -IsVerbose
 Sets the Message Level to VERBOSE.
 
-`-IsVerbose` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
-at the same time.  The Message Type switch parameters are: \
+`-IsVerbose` is one of the Message Level switch parameters.  Only one Message Level switch may be set at the same time.  The Message Level switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 	
 ## -IsDebug
 Sets the Message Level to DEBUG.
 
-`-IsDebug` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
-at the same time.  The Message Type switch parameters are: \
+`-IsDebug` is one of the Message Level switch parameters.  Only one Message Level switch may be set at the same time.  The Message Level switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 	
 ## -IsInformation
 Sets the Message Level to INFORMATION.
 
-`-IsInformation` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
-at the same time.  The Message Type switch parameters are: \
+`-IsInformation` is one of the Message Level switch parameters.  Only one Message Level switch may be set at the same time.  The Message Level switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 
 ## -IsWarning
 Sets the Message Level to WARNING.
 
-`-IsWarning` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
-at the same time.  The Message Type switch parameters are: \
+`-IsWarning` is one of the Message Level switch parameters.  Only one Message Level switch may be set at the same time.  The Message Level switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 
 ## -IsError
 Sets the Message Level to ERROR.  
 
-`-IsError` is one of the Message Type switch parameters.  Only one Message Type switch may be set 
-at the same time.  The Message Type switch parameters are: \
+`-IsError` is one of the Message Level switch parameters.  Only one Message Level switch may be set at the same time.  The Message Level switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 
 ## -Category
