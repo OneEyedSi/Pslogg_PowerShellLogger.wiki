@@ -336,8 +336,8 @@ Set-LogConfiguration -HostTextColorConfiguration $hostColors
 ```
     
 # Related Links
-[[Write-LogMessage]]
+[[Write‐LogMessage]]
 
-[[Get-LogConfiguration]]
+[[Get‐LogConfiguration]]
 
-[[Reset-LogConfiguration]]
+[[Reset‐LogConfiguration]]
