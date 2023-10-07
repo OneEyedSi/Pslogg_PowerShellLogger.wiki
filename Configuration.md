@@ -1,10 +1,10 @@
 Pslogg exports three configuration-related functions:
 
-1. `Get-LogConfiguration`: Retrieves a copy of the current configuration settings in the form of a hashtable;
+1. [[Get‐LogConfiguration]]: Retrieves a copy of the current configuration settings in the form of a hashtable;
 
-2. `Set-LogConfiguration`: Sets one or more configuration settings. Use this function to set up the Pslogg module prior to writing any log messages;
+2. [[Set‐LogConfiguration]]: Sets one or more configuration settings. Use this function to set up the Pslogg module prior to writing any log messages;
 
-3. `Reset-LogConfiguration`: Resets the configuration back to its default settings.
+3. [[Reset‐LogConfiguration]]: Resets the configuration back to its default settings.
 
 Pslogg is designed so you only have to set the configuration once per PowerShell session.  For the remainder of the PowerShell session Pslogg will remember the configuration you set.
 
@@ -59,6 +59,9 @@ Use `Set-LogConfiguration` to configure Pslogg. This can be done in one of two w
 1. By using different parameters to update individual configuration settings;
 2. By taking a copy of the configuration hashtable via `Get-LogConfiguration`, editing it, then saving the edited hashtable via `Set-LogConfiguration -LogConfiguration`.
 
-For details and examples, see [Set-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Set‐LogConfiguration).
+For details and examples, see [[Set‐LogConfiguration]].
 
-See also [Get-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Get-LogConfiguration).
+# Further Information
+[[Get‐LogConfiguration]]
+[[Set‐LogConfiguration]]
+[[Reset‐LogConfiguration]]
