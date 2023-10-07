@@ -61,4 +61,4 @@ Use `Set-LogConfiguration` to configure Pslogg. This can be done in one of two w
 
 For details and examples, see [Set-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Set‐LogConfiguration).
 
-See also [Get-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Get‐LogConfiguration).
+See also [Get-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Get-LogConfiguration).
