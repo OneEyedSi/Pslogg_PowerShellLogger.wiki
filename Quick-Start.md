@@ -35,14 +35,14 @@ By default the various fields in the full message are pipe-separated with the "|
 The default fields in the log message are:
 
 ```
-{Timestamp:yyyy-MM-dd hh:mm:ss.fff} | {CallerName} | {Category} | {MessageLevel} | {Message}
+{Timestamp} | {CallerName} | {Category} | {MessageLevel} | {Message}
 ```
 
 where:
 * `{Timestamp}` is the current date and time;
 * `{CallerName}` is the name of the calling function, or calling script if `Write-LogMessage` is called from a script outside of a function.  In this case `Write-LogMessage` has been called directly from the PowerShell console so the caller is `[CONSOLE]`;
 * `{Category}` is the category the message belongs to.  By default messages belong to the `Progress` category;
-* `{MessageLevel}` is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are ERROR, WARNING, INFORMATION, DEBUG and VERBOSE;
+* `{MessageLevel}` is the logging level the message was written at.  By default messages are written at logging level INFORMATION.  Valid logging levels are VERBOSE, DEBUG, INFORMATION, WARNING and ERROR;
 * `{Message}` is the message text to be logged.
 
 # Logging Messages at Different Logging Levels
