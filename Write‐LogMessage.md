@@ -167,3 +167,27 @@ Sets the Message Level to ERROR.
 at the same time.  The Message Type switch parameters are: \
     `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning`, `-IsError`.
 
+## -Category
+A string that specifies the Message Category of the message.  Any string can be specified.  
+
+The Message Category can have a color specified in the configuration `CategoryInfo` hash table.  If the `-HostTextColor` parameter is not specified and the message is being written to the PowerShell console, the ForegroundColor will be set to the `CategoryInfo` color from the configuration.
+
+For example, if the `-Category` is 'Success' the text ForegroundColor will be set to the logger configuration `CategoryInfo.Success.Color`.
+
+`-Category` will default to the configuration `CategoryInfo` name which has `IsDefault` set.
+
+## -WriteToHost
+A switch parameter that, if set, will write the message to the PowerShell host (usually the PowerShell console), as opposed to one of the PowerShell streams such as Error or Warning.
+
+`-WriteToHost` overrides the logger configuration setting `WriteToHost`.
+
+`-WriteToHost` and `-WriteToStreams` cannot both be set at the same time.
+
+## -WriteToStreams
+A switch parameter that complements `-WriteToHost`.  If set the message will be written to a PowerShell stream.  
+
+`-WriteToStreams` overrides the logger configuration setting `WriteToHost`.
+
+Which PowerShell stream is written to is determined by the Message Level, which may be set via the `-MessageLevel` parameter or by one of the Message Level switch parameters: `-IsVerbose`, `-IsDebug`, `-IsInformation`, `-IsWarning` or `-IsError`.
+
+`-WriteToHost` and `-WriteToStreams` cannot both be set at the same time.
