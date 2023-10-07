@@ -57,6 +57,8 @@ produces the following outout:
 Use `Set-LogConfiguration` to configure Pslogg. This can be done in one of two ways:
 
 1. By using different parameters to update individual configuration settings;
-2. By editing the configuration hashtable first, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`.
+2. By taking a copy of the configuration hashtable via `Get-LogConfiguration`, editing it, then saving the edited hashtable via `Set-LogConfiguration -LogConfiguration`.
 
 For details and examples, see [Set-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Set‐LogConfiguration).
+
+See also [Get-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Get‐LogConfiguration).
