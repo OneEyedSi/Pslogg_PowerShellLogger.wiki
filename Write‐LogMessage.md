@@ -204,6 +204,7 @@ catch [System.IO.FileNotFoundException]
 {
     Write-LogMessage -Message "Error while updating file: $_.Exception.Message" -IsError
 }
+```
 
 ## Example 2: Write debug message to the log
 ```powershell
