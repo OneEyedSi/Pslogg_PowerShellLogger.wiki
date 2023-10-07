@@ -8,8 +8,8 @@ Reset-LogConfiguration
 
 # Related Links
 
-[Write-LogMessage](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Write-LogMessage)
+[[Write‐LogMessage]]
 
-[Get-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Get-LogConfiguration)
+[[Get-LogConfiguration]]
 
-[Set-LogConfiguration](https://github.com/AnotherSadGit/Pslogg_PowerShellLogger/wiki/Set‐LogConfiguration)
+[[Set‐LogConfiguration]]
