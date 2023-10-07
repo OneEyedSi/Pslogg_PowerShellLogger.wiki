@@ -142,7 +142,7 @@ produces the following output:
     Green
 ```
 
-## Example 2: Get the text colors for all message levels`
+## Example 2: Get the text colors for all message levels
 ```powershell
 Reset-LogConfiguration
 $config = Get-LogConfiguration
