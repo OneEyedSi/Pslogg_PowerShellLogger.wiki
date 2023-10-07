@@ -89,4 +89,8 @@ help Write-LogMessage -full
 
 # Further Information
 
+[[Logging Levels]]
+
 [[Setting the Message Format|Message Format]]
+
+[[Configuration]]
