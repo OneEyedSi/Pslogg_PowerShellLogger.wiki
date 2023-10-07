@@ -18,10 +18,10 @@ See the [[Quick Start]] page for how to install Pslogg, and the basics of writin
 # Features
 The Pslogg module exports four functions:
 
-1. _**Write-LogMessage**_: Writes log messages to the host or to a PowerShell stream, and optionally to a log file;
+1. **[[Write‐LogMessage]]**: Writes log messages to the host or to a PowerShell stream, and optionally to a log file;
 
-1. _**Get-LogConfiguration**_: Retrieves a hash table which is a copy of the current configuration settings of the Pslogg module;
+1. **[[Get‐LogConfiguration]]**: Retrieves a hash table which is a copy of the current configuration settings of the Pslogg module;
 
-1. _**Set-LogConfiguration**_: Sets one or more configuration settings. Use this function to set up the Pslogg module prior to writing any log messages;
+1. **[[Set‐LogConfiguration]]**: Sets one or more configuration settings. Use this function to set up the Pslogg module prior to writing any log messages;
 
-1. _**Reset-LogConfiguration**_: Resets the configuration back to its default settings.
+1. **[[Reset‐LogConfiguration]]**: Resets the configuration back to its default settings.
