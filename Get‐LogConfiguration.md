@@ -127,3 +127,108 @@ Two properties are supported:
 `Get-LogConfiguration` returns a copy of the Pslogg configuration, NOT a reference to the live configuration.  This means any changes to the hashtable retrieved by `Get-LogConfiguration` will NOT be reflected in Pslogg's configuration.  The configuration can only be updated via `Set-LogConfiguration`.  This ensures the Pslogg internal state is updated correctly. 
 
 Although changes to the hashtable retrieved by `Get-LogConfiguration` will not be reflected in the Pslogg configuration, the updated hashtable can be written back into the Pslogg configuration via `Set-LogConfiguration -LogConfiguration`. 
+
+# Examples
+## Example 1: Get the text color for messages with category Success
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.CategoryInfo.Success.Color 
+```
+
+produces the following output:
+
+```powershell
+    Green
+```
+
+## Example 2: Get the text colors for all message levels`
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.HostTextColor 
+```
+
+produces the following output:
+
+```powershell
+    Name                 Value
+    ----                 -----
+    Debug                White
+    Error                Red
+    Warning              Yellow
+    Verbose              White
+    Information          Cyan
+```
+
+## Example 3: Get the text color for messages of level ERROR
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.HostTextColor.Error 
+```
+
+produces the following output:
+
+```powershell
+    Red
+```
+
+## Example 4: Get the name of the file that messages will be logged to
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.LogFile.Name 
+```
+
+produces the following output:
+
+```powershell
+    Results.log
+```
+
+The name returned is the "raw" file name.  It will not include a date, if Pslogg is configured to include dates in log file names.
+
+## Example 5: Get the full path of the file that messages will be logged to
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.LogFile.FullPath 
+```
+
+produces the following output:
+
+```powershell
+    C:\Users\Me\Documents\PowerShell\MyTestScript\Results_20201027.log
+```
+
+In contrast to `$config.LogFile.Name`, `$config.LogFile.FullPath` is the absolute path to the log file.  It will include the date, if Pslogg is configured to include dates in log file names.  
+
+## Example 6: Get the format of log messages
+```powershell
+Reset-LogConfiguration
+$config = Get-LogConfiguration
+$config.MessageFormat 
+```
+
+produces the following output:
+
+```powershell
+    {Timestamp:yyyy-MM-dd HH:mm:ss.fff} | {CallerName} | {Category} | {MessageLevel} | {Message}
+```
+
+## Example 7: Use Get-LogConfiguration and Set-LogConfiguration to update Pslogg's configuration
+```powershell
+$config = Get-LogConfiguration
+$config.LogLevel = 'ERROR'
+$config.LogFile.Name = 'Error.log'
+$config.CategoryInfo['FileCopy'] = @{Color = 'DarkYellow'}
+Set-LogConfiguration -LogConfiguration $config
+```
+
+# Related Links
+[[Write‐LogMessage]]
+
+[[Set‐LogConfiguration]]
+
+[[Reset‐LogConfiguration]]
