@@ -132,6 +132,8 @@ In addition to determining whether the message will be logged or not, `-MessageL
 
 3. The `{MessageLevel}` placeholder in the `MessageFormat` string, if present, will be replaced by the `-MessageLevel` text.  For example, if `-MessageLevel` is ERROR the `{MessageLevel}` placeholder will be replaced by the text `ERROR`.
 
+Using the Message Level switches, for example `-IsDebug`, to set the Message Level is more concise than using `-MessageLevel` and specifying the Message Level via text.  However, `-MessageLevel` is useful for setting the  Message Level programmatically, based on the outcome of some process.
+
 ## -IsVerbose
 Sets the Message Level to VERBOSE.
 
