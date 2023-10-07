@@ -111,7 +111,7 @@ Possible field names are:
 `{MessageLevel}`: The Message Level at which the message is being recorded.  For example, the message may be an ERROR message or a DEBUG message.  The MessageLevel will always be displayed in upper case.
 			
 ## -MessageLevel
-A string that specifies the Message Level of the message.  Possible values are the LogLevels:
+A string that specifies the Message Level of the message.  Possible values are the LogLevels: \
     VERBOSE \
     DEBUG \
     INFORMATION \
