@@ -10,6 +10,6 @@ Reset-LogConfiguration
 
 [[Write‐LogMessage]]
 
-[[Get-LogConfiguration]]
+[[Get‐LogConfiguration]]
 
 [[Set‐LogConfiguration]]
