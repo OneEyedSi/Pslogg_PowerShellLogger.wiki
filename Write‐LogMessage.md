@@ -10,6 +10,8 @@ Write-LogMessage
     [-Category <String>] 
     [-WriteToHost] 
     [-WriteToStreams]
+    [-WriteToFile]
+    [-DoNotWriteToFile]
     [<CommonParameters>]
 ```
 
@@ -26,6 +28,8 @@ Write-LogMessage
     [-Category <String>] 
     [-WriteToHost] 
     [-WriteToStreams]
+    [-WriteToFile]
+    [-DoNotWriteToFile]
     [<CommonParameters>]
 ```
 
@@ -39,7 +43,7 @@ PowerShell streams such as the Error stream or the Verbose stream.
 ## Session Logging Level and Message Level
 The most important configuration setting is the `LogLevel`, the session logging level.  This determines which messages will be logged and which will not.  
 
-Possible LogLevels, in order from highest to lowest, are:
+Possible LogLevels, in order from highest to lowest, are: \
     VERBOSE \
     DEBUG \
     INFORMATION \
@@ -189,6 +193,20 @@ Which PowerShell stream is written to is determined by the Message Level, which 
 
 `-WriteToHost` and `-WriteToStreams` cannot both be set at the same time.`
 
+## -WriteToFile
+A switch parameter that, if set, will write the message to a log file.  The log file written to depends on the `LogFile` configuration settings.
+
+`-WriteToFile` overrides the logger configuration settings `LogFile.WriteFromScript` or `LogFile.WriteFromHost`, depending on whether `Write-LogMessage` is called from a script or module, or from the PowerShell host.
+
+`-WriteToFile` and `-DoNotWriteToFile` cannot both be set at the same time.
+
+## -DoNotWriteToFile
+A switch parameter that, if set, will prevent the message being written to a log file.
+
+`-DoNotWriteToFile` overrides the logger configuration settings `LogFile.WriteFromScript` or `LogFile.WriteFromHost`, depending on whether `Write-LogMessage` is called from a script or module, or from the PowerShell host.
+
+`-WriteToFile` and `-DoNotWriteToFile` cannot both be set at the same time.
+
 # Examples
 
 ## Example 1: Write error message to the log
@@ -232,7 +250,13 @@ The `MessageLevel` wasn't specified so it will default to INFORMATION.
 Write-LogMessage 'Updating user settings...' -WriteToStreams -IsDebug
 ```
 
-## Example 7: Write message with a custom message format which only applies to this one message
+## Example 7: Write message to both the PowerShell host and a log file:
+The name of the log file is specified via the `LogFile` configuration settings.
+```powershell
+Write-LogMessage 'Updating user settings...' -WriteToHost -WriteToFile
+```
+
+## Example 8: Write message with a custom message format which only applies to this one message
 ```powershell
 Write-LogMessage "***** Running on server: $serverName *****" -MessageFormat '{message}'
 ```
