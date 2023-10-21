@@ -277,3 +277,5 @@ The message written to the log will only include the specified message text.  It
 [[Logging Levels]]
 
 [[Message Format]]
+
+[[Writing‐to‐a‐Log‐File]]
