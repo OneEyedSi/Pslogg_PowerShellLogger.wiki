@@ -278,4 +278,4 @@ The message written to the log will only include the specified message text.  It
 
 [[Message Format]]
 
-[[Writing-to-a-Log-File]]
+[[Writing to a Log File]]
