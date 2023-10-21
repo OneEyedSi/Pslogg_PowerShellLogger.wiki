@@ -222,12 +222,12 @@ A switch parameter that is the opposite of `OverwriteLogFile`.  If set new log m
 `OverwriteLogFile` and `AppendToLogFile` cannot both be set at the same time.
 
 ## -WriteToHost
-A switch parameter that, if set, will direct all output to the host, as opposed to one of the PowerShell streams such as `Error` or `Warning`.  If the `LogFile.Name` parameter is set the output will also be written to a log file.  
+A switch parameter that, if set, will direct all output to the host, as opposed to one of the PowerShell streams such as `Error` or `Warning`.  Output may also be written to a log file, depending on the `LogFile` configuration settings.
 
 `WriteToHost` and `WriteToStreams` cannot both be set at the same time.
 
 ## -WriteToStreams
-A switch parameter that complements `WriteToHost`.  If set all output will be directed to PowerShell streams, such as `Error` or `Warning`, rather than to the PowerShell host.  If the `LogFile.Name` parameter is set the output will also be written to a log file.   
+A switch parameter that complements `WriteToHost`.  If set all output will be directed to PowerShell streams, such as `Error` or `Warning`, rather than to the PowerShell host.  Output may also be written to a log file, depending on the `LogFile` configuration settings.
 
 `WriteToHost` and `WriteToStreams` cannot both be set at the same time.
 
