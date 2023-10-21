@@ -10,6 +10,10 @@ Set-LogConfiguration
 ```powershell
 Set-LogConfiguration
     [-LogLevel <String>]
+    [-EnableFileLoggingFromScript]
+    [-DisableFileLoggingFromScript]
+    [-EnableFileLoggingFromHost]
+    [-DisableFileLoggingFromHost]
     [-LogFileName <String>]
     [-IncludeDateInFileName]
     [-ExcludeDateFromFileName]
@@ -31,6 +35,10 @@ Set-LogConfiguration
 ```powershell
 Set-LogConfiguration
     [-LogLevel <String>]
+    [-EnableFileLoggingFromScript]
+    [-DisableFileLoggingFromScript]
+    [-EnableFileLoggingFromHost]
+    [-DisableFileLoggingFromHost]
     [-LogFileName <String>]
     [-IncludeDateInFileName]
     [-ExcludeDateFromFileName]
@@ -166,6 +174,26 @@ This is only used if `WriteToHost` is set.  If `WriteToStreams` is set this colo
 
 Acceptable values are as per VerboseTextColor.
 
+## -EnableFileLoggingFromScript
+A switch parameter that, if set, enables logging to a file from a script or module.
+
+`EnableFileLoggingFromScript` and `DisableFileLoggingFromScript` cannot both be set at the same time.
+
+## -DisableFileLoggingFromScript
+A switch parameter that, if set, disables logging to a file from a script or module.
+
+`EnableFileLoggingFromScript` and `DisableFileLoggingFromScript` cannot both be set at the same time.
+
+## -EnableFileLoggingFromHost
+A switch parameter that, if set, enables logging to a file from the PowerShell host.
+
+`EnableFileLoggingFromHost` and `DisableFileLoggingFromHost` cannot both be set at the same time.
+
+## -DisableFileLoggingFromHost
+A switch parameter that, if set, disables logging to a file from the PowerShell host.
+
+`EnableFileLoggingFromHost` and `DisableFileLoggingFromHost` cannot both be set at the same time.
+
 ## -LogFileName
 The path to the log file.  
 
@@ -243,6 +271,8 @@ $logConfiguration = @{
                         WriteToHost = $True
                         HostTextColor = $hostTextColor
                         LogFile = @{
+                                        WriteFromScript = $False
+                                        WriteFromHost = $True
                                         Name = 'Debug.log'
                                         IncludeDateInFileName = $False
                                         Overwrite = $False
@@ -266,7 +296,8 @@ Set-LogConfiguration -LogConfiguration $config
 ## Example 3: Set the details of the log file using individual parameters
 
 ```powershell
-Set-LogConfiguration -LogFileName 'Debug.log' -ExcludeDateFromFileName -AppendToLogFile
+Set-LogConfiguration -LogFileName 'Debug.log' -ExcludeDateFromFileName `
+    -AppendToLogFile -EnableFileLoggingFromHost
 ```
 
 ## Example 4: Set the LogLevel and MessageFormat using individual parameters
