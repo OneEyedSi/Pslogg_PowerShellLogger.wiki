@@ -201,7 +201,7 @@ The name returned is the "raw" file name.  It will not include a date, if Pslogg
 ```powershell
 Reset-LogConfiguration
 $config = Get-LogConfiguration
-$config.LogFile.FullPath 
+$config.LogFile.FullPathReadOnly 
 ```
 
 produces the following output:
@@ -210,7 +210,7 @@ produces the following output:
     C:\Users\Me\Documents\PowerShell\MyTestScript\Results_20201027.log
 ```
 
-In contrast to `$config.LogFile.Name`, `$config.LogFile.FullPath` is the absolute path to the log file.  It will include the date, if Pslogg is configured to include dates in log file names.  
+In contrast to `$config.LogFile.Name`, `$config.LogFile.FullPathReadOnly` is the absolute path to the log file.  It will include the date, if Pslogg is configured to include dates in log file names.  
 
 ## Example 6: Get the format of log messages
 ```powershell
