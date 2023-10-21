@@ -69,10 +69,10 @@ For details and examples, see [[Set‐LogConfiguration]].
 
 [[Reset‐LogConfiguration]]
 
-[[Logging-Levels]]
+[[Logging Levels]]
 
-[[Message-Format]]
+[[Message Format]]
 
 [[Categories]]
 
-[[Writing-to-a-Log-File]]
+[[Writing to a Log File]]
