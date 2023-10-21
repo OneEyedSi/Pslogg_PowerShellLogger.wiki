@@ -98,3 +98,7 @@ help Write-LogMessage -full
 [[Setting the Message Format|Message Format]]
 
 [[Configuration]]
+
+[[Categories]]
+
+[[Writing to a Log File]]
