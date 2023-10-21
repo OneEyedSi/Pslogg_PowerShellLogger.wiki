@@ -6,6 +6,9 @@ Reset-LogConfiguration
     [<CommonParameters>]
 ```
 
+# Notes
+Use [[Get‐LogConfiguration]] to view the default settings.
+
 # Related Links
 
 [[Write‐LogMessage]]
