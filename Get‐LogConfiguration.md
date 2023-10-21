@@ -41,7 +41,7 @@ If `$True` then log messages will be written to a log file when `Write-LogMessag
 ### Name
 The name of the log file.  If `LogFile.Name` is `$Null`, empty or blank then messages will not be written to a log file.  
 	
-If `LogFile.Name` is specified without a path, or with a relative path, it will be relative to the directory of the calling script, not the Pslogg module.  
+If `LogFile.Name` is specified without a path, or with a relative path, it will be relative to the directory of the calling script, not the Pslogg module.  If a log message is written from the PowerShell console, rather than from a script, then `LogFile.Name` will be relative to the working directory set in the PowerShell console.
 
 The `LogFile.Name` is the raw file name before the path is resolved, and before any date is appended.
 
