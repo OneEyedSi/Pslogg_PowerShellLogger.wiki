@@ -82,6 +82,17 @@ Each log level will be written to the PowerShell console in its own color.  The 
 
 [[Displaying and Suppressing Messages using Session Logging Level|Logging Levels#displaying-and-suppressing-messages-using-session-logging-level]]
 
+# The Four Pslogg Functions
+The Pslogg module exports four functions:
+
+1. **[[Write‐LogMessage]]**: Writes log messages to the host or to a PowerShell stream, and optionally to a log file;
+
+1. **[[Get‐LogConfiguration]]**: Retrieves a hash table which is a copy of the current configuration settings of the Pslogg module;
+
+1. **[[Set‐LogConfiguration]]**: Sets one or more configuration settings. Use this function to set up the Pslogg module prior to writing any log messages;
+
+1. **[[Reset‐LogConfiguration]]**: Resets the configuration back to its default settings.
+
 # Detailed Help in PowerShell
 Once the Pslogg module has been imported into the local PowerShell session, help is available for each of the functions exported from the module. 
 
