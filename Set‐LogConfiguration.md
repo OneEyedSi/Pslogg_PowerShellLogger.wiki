@@ -199,7 +199,7 @@ The path to the log file.
 
 If `LogFile.Name` is `$Null`, empty or blank then messages will not be written to a log file.  They will still be written to either the PowerShell host or PowerShell streams, depending on the value of configuration setting `WriteToHost`.
                 
-If `LogFile.Name` is specified without a path, or with a relative path, it will be relative to the directory of the calling script, not the Pslogg module.  The default value for `LogFile.Name` is `Results.log`.
+If `LogFile.Name` is specified without a path, or with a relative path, it will be relative to the directory of the calling script, not the Pslogg module.  When called from the PowerShell host, relative paths will be relative to the working directory set in the host.  The default value for `LogFile.Name` is `Results.log`.
 
 ## -IncludeDateInFileName
 A switch parameter that, if set, will include a date in the log file name.  The date will take the form `_yyyyMMdd` appended to the end of the file name.  For example, `Results_20171129.log`.  
