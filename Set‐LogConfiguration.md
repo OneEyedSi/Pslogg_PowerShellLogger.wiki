@@ -68,12 +68,12 @@ A hashtable representing all configuration settings.  For the hashtable format s
 ## -LogLevel
 A string that specifies the logging level for the remainder of the current PowerShell session.  It determines whether a message will be logged or not.  
 
-Possible values, in order from highest to lowest, are:
-    VERBOSE
-    DEBUG
-    INFORMATION
-    WARNING
-    ERROR
+Possible values, in order from highest to lowest, are: \
+    VERBOSE \
+    DEBUG \
+    INFORMATION \
+    WARNING \
+    ERROR \
     OFF
 
 Only messages with a `MessageLevel` the same as or lower than the `LogLevel` will be logged.
