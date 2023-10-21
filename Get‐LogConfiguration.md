@@ -32,6 +32,12 @@ Properties of the log file that messages can optionally be written to.
         
 The hashtable has the following keys:
 
+### WriteFromScript 
+If `$True` then log messages will be written to a log file when `Write-LogMessage` is called from a script or a module.  The default value is `$True`.
+
+### WriteFromHost 
+If `$True` then log messages will be written to a log file when `Write-LogMessage` is called from the PowerShell host.  The default value is `$False`.
+
 ### Name
 The name of the log file.  If `LogFile.Name` is `$Null`, empty or blank then messages will not be written to a log file.  
 	
