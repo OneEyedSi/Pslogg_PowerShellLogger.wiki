@@ -15,12 +15,12 @@ A hashtable with the following keys:
 ## LogLevel
 The session logging level.  It determines whether a message will be logged or not.  
 
-Possible values, in order from highest to lowest, are:
-    VERBOSE
-    DEBUG
-    INFORMATION
-    WARNING
-    ERROR
+Possible values, in order from highest to lowest, are: \
+    VERBOSE \
+    DEBUG \
+    INFORMATION \
+    WARNING \
+    ERROR \
     OFF
 
 Only messages with a `MessageLevel` the same as or lower than the `LogLevel` will be logged.
@@ -30,7 +30,7 @@ For example, if the `LogLevel` is INFORMATION then only messages with a `Message
 ## LogFile
 Properties of the log file that messages can optionally be written to.
         
-The hashtable has the following keys:
+Specified via a hashtable with the following keys:
 
 ### WriteFromScript 
 If `$True` then log messages will be written to a log file when `Write-LogMessage` is called from a script or a module.  The default value is `$True`.
@@ -59,10 +59,12 @@ If no file exists with the same name as `LogFile.Name` it will be created, regar
 
 The default value is `$True`.
 
-### FullPath
+### FullPathReadOnly
 The fully resolved path to the current log file.  This will include the date if `LogFile.IncludeDateInFileName` is set.  It will also be the full absolute path to the log file, rather than a relative path.  
 	
 Any date included in the file name may not necessarily be today's date; the file name returned is simply the name of the file Pslogg is currently configured to write to, whatever that name may be.
+
+While it is possible to set the value of `LogFile.FullPathReadOnly` without error, any value it is set to will be ignored.  Its value will be recalculated based on the values of the other LogFile settings, and whether the log message is being written from a script or module, or whether it is being written from the PowerShell host.
 
 ## WriteToHost
 If `$True` then log messages will be written to the PowerShell host.  
