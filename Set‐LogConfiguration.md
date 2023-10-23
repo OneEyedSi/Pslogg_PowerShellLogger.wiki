@@ -58,7 +58,7 @@ Sets one or more of the log configuration settings.  You can use `Set-LogConfigu
 
 1. By retrieving a copy of the configuration hashtable via `Get-LogConfiguration`, editing the configuration hashtable, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`;
 
-2. By using different parameters to update individual configuration settings.
+2. By using different `Set-LogConfiguration` parameters to update individual configuration settings.
 
 # Parameters
 
