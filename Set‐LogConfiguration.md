@@ -56,14 +56,14 @@ Set-LogConfiguration
 # Description
 Sets one or more of the log configuration settings.  You can use `Set-LogConfiguration` to set the configuration in one of two ways:
 
-1. By using different parameters to update individual configuration settings;
+1. By editing the configuration hashtable, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`;
 
-2. By editing the configuration hashtable, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`.
+2. By using different parameters to update individual configuration settings.
 
 # Parameters
 
 ## -LogConfiguration
-A hashtable representing all configuration settings.  For the hashtable format see the help topic for `Get-LogConfiguration`.
+A hashtable representing all configuration settings.  For the hashtable format see the help topic for [[Get‐LogConfiguration]].
 
 ## -LogLevel
 A string that specifies the logging level for the remainder of the current PowerShell session.  It determines whether a message will be logged or not.  
