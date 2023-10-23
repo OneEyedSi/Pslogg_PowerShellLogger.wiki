@@ -60,6 +60,9 @@ Sets one or more of the log configuration settings.  You can use `Set-LogConfigu
 
 2. By using different `Set-LogConfiguration` parameters to update individual configuration settings.
 
+# Notes
+If you mess up the configuration you can recover by calling [[Reset‐LogConfiguration]] to reset the configuration back to its default settings.
+
 # Parameters
 
 ## -LogConfiguration
