@@ -76,7 +76,7 @@ The default value is `$True`.
 ## MessageFormat
 A string that sets the format of log messages.  
 
-Text enclosed in curly braces, {...}, represents the name of a field which will be included in the logged message.  The field names are not case sensitive.   
+Text enclosed in curly braces, `{...}`, represents the name of a field which will be included in the logged message.  The field names are not case sensitive.   
 
 Text enclosed in curly braces that doesn't match a field name will be treated as a string literal and will appear in the logged message exactly as specified.  
         
