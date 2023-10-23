@@ -1,6 +1,8 @@
 Pslogg uses a simple template to set the format of the messages that are logged:
 
-* Field names are enclosed in curly braces, `{...}`.  These will be replaced by the relevant text when the message is written.  For example, `{MessageLevel}` represents the log level the message is written at.
+* Field names are enclosed in curly braces, `{...}`.  These will be replaced by the relevant text when the message is written.  For example, `{MessageLevel}` represents the log level the message is written at. 
+
+* Text enclosed in curly braces that doesn't match a field name will be treated as a string literal and will appear in the logged message exactly as specified.  
 
 * All other text in the Message Format template is treated as a string literal and will be logged as written.
 
