@@ -56,7 +56,7 @@ Set-LogConfiguration
 # Description
 Sets one or more of the log configuration settings.  You can use `Set-LogConfiguration` to set the configuration in one of two ways:
 
-1. By editing the configuration hashtable, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`;
+1. By retrieving a copy of the configuration hashtable via `Get-LogConfiguration`, editing the configuration hashtable, then passing the edited hashtable into `Set-LogConfiguration -LogConfiguration`;
 
 2. By using different parameters to update individual configuration settings.
 
