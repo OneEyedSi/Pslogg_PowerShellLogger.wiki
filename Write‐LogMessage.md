@@ -96,9 +96,11 @@ Acceptable values are: 'Black', 'DarkBlue', 'DarkGreen', 'DarkCyan', 'DarkRed', 
 ## -MessageFormat: 
 A string that sets the format of the text that will be logged.  If `-MessageFormat` is not specified explicitly when calling `Write-LogMessage` the `MessageFormat` from the logger configuration will be used.
 
-Text enclosed in curly braces, `{...}`, represents the name of a field which will be included in the logged text.  The field names are not case sensitive.  
+Text enclosed in curly braces, `{...}`, represents the name of a field which will be included in the logged text.  The field names are not case sensitive.   
+
+Text enclosed in curly braces that doesn't match a field name will be treated as a string literal and will appear in the logged message exactly as specified.  
         
-Any other text, not enclosed in curly braces, will be treated as a string literal and will appear in the logged text exactly as specified.    
+Any other text will be treated as a string literal and will appear in the logged text exactly as specified.    
         
 Leading spaces in the `MessageFormat` string will be retained when the text is written to the log to allow log messages to be indented.  Trailing spaces in the `MessageFormat` string will be removed, and will not be written to the log.
 		
