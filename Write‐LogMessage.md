@@ -110,6 +110,8 @@ Possible field names are:
 
 `{CallerName}`: The name of the function or script that is writing to the log.  When determining the caller name all functions in the Pslogg module will be ignored; the caller name will be the external function or script that calls the Pslogg module to write to the log.  If a function is writing to the log the function name will be displayed.  If the log is being written to from a script file, outside any function, the name of the script file will be displayed.  If the log is being written to manually from the PowerShell console then `[CONSOLE]` will be displayed.
 
+`{CallerLineNumber}`: The line number within the calling script that is writing to the log.  When determining the caller all functions in this module will be ignored; the caller will be the external function or script that calls into this module to write to the log.  If the log is being written to manually from the Powershell console then `[NONE]` will be displayed.
+
 `{Category}`: The Category of the message.  If no Message Category is explicitly specified when calling `Write-LogMessage` the default Category from the logger configuration will be used.  The Category will always be displayed in upper case.
 
 `{MessageLevel}`: The Message Level at which the message is being recorded.  For example, the message may be an ERROR message or a DEBUG message.  The MessageLevel will always be displayed in upper case.
