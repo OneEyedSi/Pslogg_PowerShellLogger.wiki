@@ -1,6 +1,6 @@
 Log messages can be written to a log file, in addition to being written to either the PowerShell host or PowerShell streams.  
 
-Whether messages are written to a log file, and the name of the log file they are written to, depend on the `LogFile` configuration settings.
+Whether messages are written to a log file, and the name of the log file they are written to, depends on the `LogFile` configuration settings.
 
 # Determining Whether a Message Will be Written to a Log File
 Whether or not a message is written to a log file depends on:
