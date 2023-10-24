@@ -1,4 +1,6 @@
-Categories are a way you can group your log messages.  They can be used to search for or filter messages in the log file.  Each category can also have a color associated with it, used when writing messages to the PowerShell console.  For example, by default messages with category `Success` are written in green while messages with category `Failure` are written in red.
+Categories are a way you can group your log messages.  They can be used to search for or filter messages in the log file.  
+
+Each category can also have a color associated with it, used when writing messages to the PowerShell console.  For example, by default messages with category `Success` are written in green while messages with category `Failure` are written in red.  Category colors override MessageLevel colors.  For example, if a message is logged which has MessageLevel `WARNING`, normally written to the PowerShell console in yellow, and Category `Failure`, normally written in red, the resulting text written to the PowerShell console will be red.
 
 Several categories are created by default.  You can also create your own categories with any names you like.
 
