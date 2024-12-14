@@ -221,7 +221,7 @@ try
 }
 catch [System.IO.FileNotFoundException]
 {
-    Write-LogMessage -Message "Error while updating file: $_.Exception.Message" -IsError
+    Write-LogMessage -Message "Error while updating file: $($_.Exception.Message)" -IsError
 }
 ```
 
